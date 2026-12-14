@@ -1,0 +1,12 @@
+# Secretos y configuración local
+.env
+*.kubeconfig
+kubeconfig
+kubeconfig.yaml
+
+# k3d / k3s
+k3d/kubeconfig*.yaml
+
+# Sistema
+.DS_Store
+Thumbs.db
