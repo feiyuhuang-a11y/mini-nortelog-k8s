@@ -10,3 +10,9 @@ k3d/kubeconfig*.yaml
 # Sistema
 .DS_Store
 Thumbs.db
+
+# Copias de seguridad locales
+backups/
+
+# Copia local del Makefile
+Makefile.backup

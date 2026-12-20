@@ -1,0 +1,47 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: web-content
+  namespace: mini-nortelog
+  labels:
+    app: web
+    part-of: mini-nortelog
+data:
+  index.html: |
+    <!DOCTYPE html>
+    <html lang="es">
+    <head>
+      <meta charset="UTF-8">
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <title>NorteLog - Plataforma logística</title>
+      <style>
+        body {
+          font-family: Arial, sans-serif;
+          background: #f1f5f9;
+          color: #1e293b;
+          text-align: center;
+          padding: 60px 20px;
+        }
+        main {
+          max-width: 650px;
+          margin: auto;
+          padding: 40px;
+          background: white;
+          border-radius: 12px;
+          box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+        }
+        h1 { color: #2563eb; }
+      </style>
+    </head>
+    <body>
+      <main>
+        <h1>NorteLog</h1>
+        <h2>Plataforma de gestión logística</h2>
+        <p>Infraestructura desplegada con Kubernetes.</p>
+        <hr>
+        <p><strong>Desarrollado por:</strong> Feiyu Huang</p>
+        <p><strong>Fecha:</strong> 17 de diciembre de 2026</p>
+        <p>Proyecto académico mini-nortelog-k8s</p>
+      </main>
+    </body>
+    </html>

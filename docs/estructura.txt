@@ -1,0 +1,37 @@
+.
+├── .env.example
+├── .github
+│   └── workflows
+├── .gitignore
+├── Makefile
+├── Makefile.backup
+├── docs
+│   ├── adr
+│   │   └── 001-k3d.md
+│   └── estructura.txt
+├── k3d
+│   └── cluster.yaml
+├── k8s
+│   ├── adminer
+│   │   ├── deployment.yaml
+│   │   ├── kustomization.yaml
+│   │   └── service.yaml
+│   ├── envios
+│   │   ├── deployment.yaml
+│   │   ├── kustomization.yaml
+│   │   └── service.yaml
+│   ├── ingress.yaml
+│   ├── kustomization.yaml
+│   ├── postgres
+│   │   ├── deployment.yaml
+│   │   ├── kustomization.yaml
+│   │   ├── pvc.yaml
+│   │   └── service.yaml
+│   └── web
+│       ├── configmap.yaml
+│       ├── deployment.yaml
+│       ├── kustomization.yaml
+│       └── service.yaml
+└── runbooks
+
+12 directories, 23 files
