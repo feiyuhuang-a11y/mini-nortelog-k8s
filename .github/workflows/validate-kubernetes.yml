@@ -1,0 +1,43 @@
+name: Validar Kubernetes
+
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - 'k8s/**'
+      - '.github/workflows/**'
+  pull_request:
+    branches:
+      - main
+    paths:
+      - 'k8s/**'
+      - '.github/workflows/**'
+
+jobs:
+  validate:
+    name: Validar manifiestos
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Descargar repositorio
+        uses: actions/checkout@v4
+
+      - name: Configurar kubectl
+        uses: azure/setup-kubectl@v4
+        with:
+          version: 'v1.35.12'
+
+      - name: Construir manifiestos con Kustomize
+        run: kubectl kustomize k8s/ > rendered-manifests.yaml
+
+      - name: Comprobar manifiestos generados
+        run: test -s rendered-manifests.yaml
+
+      - name: Comprobar que no se utilizan imágenes latest
+        run: |
+          if grep -En '^[[:space:]]*image:[[:space:]].*:latest([[:space:]]|$)' rendered-manifests.yaml; then
+            echo "ERROR: Se han encontrado imágenes con etiqueta latest."
+            exit 1
+          fi
+          echo "Correcto: no se utilizan imágenes latest."
